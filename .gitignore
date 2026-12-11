@@ -4,4 +4,3 @@ previews/
 kokoro-models/
 *.log
 pnpm-lock.yaml
-package-lock.json
