@@ -21,7 +21,7 @@ def hero_for(set_id, i, s):
     if set_id in ("station-bathroom", "earth-orbit"):
         base.update(outfitStyle="flightsuit", outfit="#f2c418", trim="#ffffff")
     elif set_id == "station-control":
-        base.update(outfitStyle="suit", outfit="#2b2f36", trim="#ffffff")
+        base.update(outfitStyle="suit", outfit="#eef1f6", trim="#1c2f52")
     elif set_id == "night-camp":
         base.update(outfitStyle="kimono", outfit="#7a2e22", trim="#e8d9b0")
     elif set_id == "city-street":

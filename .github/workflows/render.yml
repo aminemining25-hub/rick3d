@@ -132,18 +132,18 @@ jobs:
         run: |
           mkdir -p kokoro-models
           if [ ! -f kokoro-models/kokoro-v1.0.onnx ]; then
-            curl -sL -o kokoro-models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/v1.0.0/kokoro-v1.0.onnx
-            curl -sL -o kokoro-models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/v1.0.0/voices-v1.0.bin
+            curl -sL -o kokoro-models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+            curl -sL -o kokoro-models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
           fi
           ls -lh kokoro-models/
 
-      - name: Generate voiceover if missing
+      - name: Generate voiceover (Kokoro, falls back to silent estimate)
+        env:
+          KOKORO_MODEL_DIR: kokoro-models
         run: |
           NAME=$(basename "${{ inputs.plan }}" .json 2>/dev/null || echo flush)
-          if [ ! -f "public/voices/$NAME.wav" ]; then
-            pip install --quiet kokoro-onnx soundfile 2>/dev/null || pip install --quiet soundfile
-            python3 scripts/kokoro_tts.py --plan "${{ inputs.plan }}" --out "public/voices/$NAME.wav" || python3 scripts/kokoro_tts.py --plan "${{ inputs.plan }}" --out "public/voices/$NAME.wav" --estimate
-          fi
+          pip install --quiet kokoro-onnx soundfile 2>/dev/null || true
+          python3 scripts/kokoro_tts.py --plan "${{ inputs.plan }}" --out "public/voices/$NAME.wav" || python3 scripts/kokoro_tts.py --plan "${{ inputs.plan }}" --out "public/voices/$NAME.wav" --estimate
 
       - name: Build props
         env:

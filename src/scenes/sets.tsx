@@ -99,12 +99,20 @@ function Label({pos, text, w = 2.4, h = 0.8, bg = '#0b1020', fg = '#ffd23f', sub
   pos: [number, number, number]; text: string; w?: number; h?: number; bg?: string; fg?: string; sub?: string;
 }) {
   const tex = useMemo(() => canvasTex(512, Math.round(512 * h / w), (g) => {
-    g.fillStyle = bg; g.fillRect(0, 0, 512, 512 * h / w);
+    const H = 512 * h / w;
+    g.fillStyle = bg; g.fillRect(0, 0, 512, H);
     g.fillStyle = fg;
-    g.font = `900 ${Math.round(150 * h / w + 30)}px Arial`;
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(text, 256, 512 * h / w / 2 - (sub ? 18 : 0));
-    if (sub) { g.font = '700 34px Arial'; g.fillText(sub, 256, 512 * h / w / 2 + 52); }
+    let fs = Math.round(H * (sub ? 0.52 : 0.62));
+    g.font = `900 ${fs}px Arial`;
+    while (g.measureText(text).width > 472 && fs > 12) { fs -= 4; g.font = `900 ${fs}px Arial`; }
+    g.fillText(text, 256, H / 2 - (sub ? H * 0.13 : 0));
+    if (sub) {
+      let sf = Math.round(H * 0.20);
+      g.font = `700 ${sf}px Arial`;
+      while (g.measureText(sub).width > 472 && sf > 10) { sf -= 3; g.font = `700 ${sf}px Arial`; }
+      g.fillText(sub, 256, H / 2 + H * 0.28);
+    }
   }), [text, w, h, bg, fg, sub]);
   return (
     <mesh position={pos}>
@@ -137,10 +145,10 @@ export const EarthOrbit: React.FC = () => {
       {/* Earth limb */}
       <mesh position={[1.5, -9.5, -14]} rotation={[0.4, 0.6, 0]}>
         <sphereGeometry args={[10, 48, 32]} />
-        <meshStandardMaterial map={earth} roughness={0.6} emissive="#0a2a4a" emissiveIntensity={0.35} />
+        <meshStandardMaterial map={earth} roughness={0.6} emissive="#ffffff" emissiveMap={earth} emissiveIntensity={0.5} />
       </mesh>
       {/* stylized station shuttle */}
-      <group position={[0.4, 0.6, -3.2]} rotation={[0, -0.45, 0.06]}>
+      <group position={[-1.9, 1.5, -3.4]} rotation={[0, -0.45, 0.06]}>
         <Box pos={[0, 0, 0]} size={[3.4, 0.7, 0.9]} color="#23262e" metalness={0.6} roughness={0.4} />
         <Box pos={[-0.9, 0.05, 0.5]} size={[1.6, 0.34, 0.06]} color="#ffd23f" />
         <Box pos={[1.5, 0.1, -0.3]} size={[1.3, 1.1, 0.5]} color="#1a1c22" metalness={0.5} roughness={0.5} />
@@ -150,7 +158,7 @@ export const EarthOrbit: React.FC = () => {
           <meshBasicMaterial color="#9fd8ff" transparent opacity={0.8} />
         </mesh>
       </group>
-      <Label pos={[0.4, 3.4, -6]} text="NEVER MAKE IT BACK" w={6} h={1} bg="#10131a" fg="#ffffff" sub="EARTH • 0% FUEL LEFT" />
+      <Label pos={[0.2, 2.9, -6]} text="NEVER MAKE IT BACK" w={6} h={1} bg="#10131a" fg="#ffffff" sub="EARTH • 0% FUEL LEFT" />
     </group>
   );
 };

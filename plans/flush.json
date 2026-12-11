@@ -194,8 +194,8 @@
           "pose": "talk",
           "gesture": "none",
           "outfitStyle": "suit",
-          "outfit": "#2b2f36",
-          "trim": "#ffffff"
+          "outfit": "#eef1f6",
+          "trim": "#1c2f52"
         },
         {
           "id": "buddy",
@@ -262,8 +262,8 @@
           "pose": "idle",
           "gesture": "none",
           "outfitStyle": "suit",
-          "outfit": "#2b2f36",
-          "trim": "#ffffff"
+          "outfit": "#eef1f6",
+          "trim": "#1c2f52"
         }
       ],
       "note": ""
@@ -288,8 +288,8 @@
           "pose": "talk",
           "gesture": "none",
           "outfitStyle": "suit",
-          "outfit": "#2b2f36",
-          "trim": "#ffffff"
+          "outfit": "#eef1f6",
+          "trim": "#1c2f52"
         }
       ],
       "note": ""
