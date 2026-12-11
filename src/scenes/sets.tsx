@@ -179,13 +179,14 @@ export const StationInterior: React.FC<{variant?: 'control' | 'bathroom' | 'corr
       <group>
         <Box pos={[0, 1.6, -2.6]} size={[10, 6.5, 0.3]} tex={wc} color="#e6eef8" roughness={0.45} />
         <Box pos={[0, -1.5, 1.4]} size={[10, 0.2, 7]} tex={fc} color="#ffffff" />
-        <Box pos={[-2.8, 2.4, -2.45]} size={[2.3, 1.9, 0.12]} color="#9fb4c8" metalness={0.7} roughness={0.35} />
-        <mesh position={[-2.8, 2.4, -2.38]}><planeGeometry args={[2.0, 1.6]} /><meshBasicMaterial map={textures.starfield()} /></mesh>
+        <Box pos={[-2.05, 2.15, -2.45]} size={[1.8, 1.5, 0.12]} color="#9fb4c8" metalness={0.7} roughness={0.35} />
+        <mesh position={[-2.05, 2.15, -2.38]}><planeGeometry args={[1.5, 1.2]} /><meshBasicMaterial map={textures.starfield()} /></mesh>
         {/* toilet */}
-        <group position={[1.85, -1.5, -1.6]}>
-          <mesh position={[0, 0.55, 0]} castShadow><cylinderGeometry args={[0.42, 0.34, 0.7, 20]} /><meshStandardMaterial color="#eef1f6" roughness={0.25} /></mesh>
-          <mesh position={[0, 0.95, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.42, 0.09, 12, 24]} /><meshStandardMaterial color="#ffffff" roughness={0.2} /></mesh>
-          <mesh position={[0, 1.25, -0.42]} rotation={[-0.35, 0, 0]}><cylinderGeometry args={[0.42, 0.42, 0.08, 20]} /><meshStandardMaterial color="#eef1f6" roughness={0.25} /></mesh>
+        <group position={[1.8, -1.5, -1.7]}>
+          <mesh position={[0, 0.28, 0]} castShadow><cylinderGeometry args={[0.40, 0.30, 0.56, 20]} /><meshStandardMaterial color="#eef1f6" roughness={0.25} /></mesh>
+          <mesh position={[0, 0.58, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.40, 0.08, 12, 24]} /><meshStandardMaterial color="#ffffff" roughness={0.2} /></mesh>
+          <Box pos={[0, 0.85, -0.38]} size={[0.72, 0.85, 0.30]} color="#dfe6ef" roughness={0.35} />
+          <mesh position={[0, 0.95, -0.30]} rotation={[-0.18, 0, 0]}><cylinderGeometry args={[0.38, 0.38, 0.07, 20]} /><meshStandardMaterial color="#eef1f6" roughness={0.25} /></mesh>
         </group>
       </group>
     );

@@ -47,7 +47,7 @@ const Ring: React.FC<{x: number; y: number; z: number; r: number; t: number; col
 const Bar: React.FC<{x1: number; y1: number; x2: number; y2: number; w: number; color: string; z?: number}> = ({x1, y1, x2, y2, w, color, z = 0}) => {
   const dx = x2 - x1, dy = y2 - y1;
   const len = Math.hypot(dx, dy);
-  const ang = Math.atan2(dy, dx);
+  const ang = Math.atan2(dy, dx) - Math.PI / 2; // capsule axis is +Y
   return (
     <group position={[(x1 + x2) / 2, (y1 + y2) / 2, z]} rotation={[0, 0, ang]}>
       <mesh>
@@ -154,8 +154,8 @@ function Costume({style, color, trim}: {style?: string; color?: string; trim?: s
   return (
     <group>
       {/* torso: rounded pill approximated by capsule (flat-ish, thin z) */}
-      <mesh position={[0, -0.42, 0]} scale={[1, 1, 0.12]}>
-        <capsuleGeometry args={[0.27, 0.46, 6, 18]} />
+      <mesh position={[0, -0.40, 0]} scale={[1, 1, 0.12]}>
+        <capsuleGeometry args={[0.27, 0.32, 6, 18]} />
         <meshBasicMaterial color={c} toneMapped={false} side={THREE.DoubleSide} />
       </mesh>
       {style === 'vest' && (

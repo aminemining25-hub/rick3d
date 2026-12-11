@@ -13,6 +13,23 @@ from pathlib import Path
 
 FPS = 30
 
+def hero_for(set_id, i, s):
+    base = {"id": "hero", "pos": [0, -0.78, 0], "scale": 1.0,
+            "hair": "#6b4a2b", "hairStyle": "cap",
+            "pose": "talk" if i % 3 == 0 else "idle",
+            "gesture": "point" if "?" in s else "none"}
+    if set_id in ("station-bathroom", "earth-orbit"):
+        base.update(outfitStyle="flightsuit", outfit="#f2c418", trim="#ffffff")
+    elif set_id == "station-control":
+        base.update(outfitStyle="suit", outfit="#2b2f36", trim="#ffffff")
+    elif set_id == "night-camp":
+        base.update(outfitStyle="kimono", outfit="#7a2e22", trim="#e8d9b0")
+    elif set_id == "city-street":
+        base.update(outfitStyle="vest", outfit="#3d6fb4", trim="#c8e64a")
+    else:
+        base.update(outfitStyle="tunic", outfit="#3d6fb4", trim="#ffffff")
+    return base
+
 def beats_from_script(script: str, default_set: str):
     sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", script.strip()) if s.strip()]
     beats, t = [], 0.0
@@ -39,13 +56,12 @@ def beats_from_script(script: str, default_set: str):
             "at": round(t, 2), "dur": round(dur, 2),
             "set": pick_set(s), "cam": cam_cycle[i % len(cam_cycle)],
             "say": s,
-            "actors": [{
-                "id": "hero", "pos": [0, -0.6, 0], "scale": 1.0,
-                "hair": "#6b4a2b", "hairStyle": "cap",
-                "outfitStyle": "tunic", "outfit": "#3d6fb4", "trim": "#ffffff",
-                "pose": "talk" if i % 3 == 0 else "idle",
-                "gesture": "point" if "?" in s else "none",
-            }],
+            "actors": [
+                hero_for(pick_set(s), i, s),
+            ] + ([{"id": "buddy", "pos": [-1.35, -0.78, -0.6], "scale": 0.92,
+                   "hair": "#2b2b2b", "hairStyle": "spiky",
+                   "outfitStyle": "suit", "outfit": "#5a4632", "trim": "#ffffff",
+                   "pose": "idle", "gesture": "none"}] if i % 4 == 2 else []),
             "note": ""
         })
         t += dur

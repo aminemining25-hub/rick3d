@@ -13,17 +13,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "talk",
-          "gesture": "none"
+          "gesture": "none",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
@@ -39,17 +39,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "idle",
-          "gesture": "none"
+          "gesture": "none",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
@@ -65,14 +65,30 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
+          "pose": "idle",
+          "gesture": "none",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
+        },
+        {
+          "id": "buddy",
+          "pos": [
+            -1.35,
+            -0.78,
+            -0.6
+          ],
+          "scale": 0.92,
+          "hair": "#2b2b2b",
+          "hairStyle": "spiky",
+          "outfitStyle": "suit",
+          "outfit": "#5a4632",
           "trim": "#ffffff",
           "pose": "idle",
           "gesture": "none"
@@ -91,17 +107,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "talk",
-          "gesture": "none"
+          "gesture": "none",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
@@ -117,17 +133,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "idle",
-          "gesture": "point"
+          "gesture": "point",
+          "outfitStyle": "vest",
+          "outfit": "#3d6fb4",
+          "trim": "#c8e64a"
         }
       ],
       "note": ""
@@ -143,17 +159,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "idle",
-          "gesture": "none"
+          "gesture": "none",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
@@ -169,16 +185,32 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "talk",
+          "gesture": "none",
+          "outfitStyle": "suit",
+          "outfit": "#2b2f36",
+          "trim": "#ffffff"
+        },
+        {
+          "id": "buddy",
+          "pos": [
+            -1.35,
+            -0.78,
+            -0.6
+          ],
+          "scale": 0.92,
+          "hair": "#2b2b2b",
+          "hairStyle": "spiky",
+          "outfitStyle": "suit",
+          "outfit": "#5a4632",
+          "trim": "#ffffff",
+          "pose": "idle",
           "gesture": "none"
         }
       ],
@@ -195,17 +227,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "idle",
-          "gesture": "none"
+          "gesture": "none",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
@@ -221,17 +253,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "idle",
-          "gesture": "none"
+          "gesture": "none",
+          "outfitStyle": "suit",
+          "outfit": "#2b2f36",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
@@ -247,17 +279,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "talk",
-          "gesture": "none"
+          "gesture": "none",
+          "outfitStyle": "suit",
+          "outfit": "#2b2f36",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
@@ -273,17 +305,33 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
+          "pose": "idle",
+          "gesture": "point",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
+        },
+        {
+          "id": "buddy",
+          "pos": [
+            -1.35,
+            -0.78,
+            -0.6
+          ],
+          "scale": 0.92,
+          "hair": "#2b2b2b",
+          "hairStyle": "spiky",
+          "outfitStyle": "suit",
+          "outfit": "#5a4632",
           "trim": "#ffffff",
           "pose": "idle",
-          "gesture": "point"
+          "gesture": "none"
         }
       ],
       "note": ""
@@ -299,17 +347,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "idle",
-          "gesture": "none"
+          "gesture": "none",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
@@ -325,17 +373,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "talk",
-          "gesture": "point"
+          "gesture": "point",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
@@ -351,17 +399,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "idle",
-          "gesture": "none"
+          "gesture": "none",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
@@ -377,14 +425,30 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
+          "pose": "idle",
+          "gesture": "none",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
+        },
+        {
+          "id": "buddy",
+          "pos": [
+            -1.35,
+            -0.78,
+            -0.6
+          ],
+          "scale": 0.92,
+          "hair": "#2b2b2b",
+          "hairStyle": "spiky",
+          "outfitStyle": "suit",
+          "outfit": "#5a4632",
           "trim": "#ffffff",
           "pose": "idle",
           "gesture": "none"
@@ -403,17 +467,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "talk",
-          "gesture": "none"
+          "gesture": "none",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
@@ -429,17 +493,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "idle",
-          "gesture": "none"
+          "gesture": "none",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
@@ -455,17 +519,17 @@
           "id": "hero",
           "pos": [
             0,
-            -0.6,
+            -0.78,
             0
           ],
           "scale": 1.0,
           "hair": "#6b4a2b",
           "hairStyle": "cap",
-          "outfitStyle": "tunic",
-          "outfit": "#3d6fb4",
-          "trim": "#ffffff",
           "pose": "idle",
-          "gesture": "none"
+          "gesture": "none",
+          "outfitStyle": "flightsuit",
+          "outfit": "#f2c418",
+          "trim": "#ffffff"
         }
       ],
       "note": ""
