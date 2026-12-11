@@ -1,0 +1,110 @@
+name: preview
+
+# Renders ONE frame to a PNG so you can iterate on look/typography in ~1 minute
+# instead of waiting for a full video.
+
+run-name: preview ${{ inputs.composition }} @ frame ${{ inputs.frame }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition ID"
+        required: true
+        default: Rick3D
+      frame:
+        description: "Frame number to render"
+        required: true
+        default: "60"
+      props:
+        description: "JSON props"
+        required: false
+        default: "{}"
+      plan:
+        description: "Plan JSON path under plans/"
+        required: false
+        default: "plans/flush.json"
+      scale:
+        description: "Output scale"
+        required: true
+        default: "0.5"
+      gl:
+        description: "WebGL backend: swangle | angle | swiftshader | egl"
+        required: true
+        default: swangle
+
+permissions:
+  contents: read
+
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Chrome system libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libgbm1 libxkbcommon0 libasound2t64 2>/dev/null \
+            || sudo apt-get install -y -qq libnss3 libgbm1 libxkbcommon0 libasound2 2>/dev/null \
+            || true
+
+      - run: corepack enable && pnpm install --frozen-lockfile=false --ignore-scripts
+
+      - run: npx remotion browser ensure || true
+
+      - name: Generate word timings (estimate if no voice file)
+        run: |
+          NAME=$(basename "${{ inputs.plan }}" .json)
+          if [ ! -f "public/voices/$NAME.wav" ]; then
+            python3 scripts/kokoro_tts.py --plan "${{ inputs.plan }}" --out "public/voices/$NAME.wav" --estimate || true
+          fi
+
+      - name: Build props
+        env:
+          INPUT_PROPS: ${{ inputs.props }}
+          PLAN_PATH: ${{ inputs.plan }}
+          FRAME: ${{ inputs.frame }}
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          let props = {};
+          try { props = JSON.parse(process.env.INPUT_PROPS || '{}'); } catch (e) { props = {}; }
+          if (!props.plan) { try { props.plan = require('./' + process.env.PLAN_PATH); } catch (e) { console.error('::error::plan not found: ' + process.env.PLAN_PATH); process.exit(1); } }
+          const nm = (process.env.PLAN_PATH.split('/').pop()||'video').replace(/\.json$/,'');
+          props.plan.audioSrc = 'voices/' + nm + '.wav';
+          props.plan.wordsSrc = 'voices/' + nm + '.json';
+          const frame = parseInt(process.env.FRAME, 10) || 0;
+          // The frame must exist inside the composition's duration, but keep the
+          // default 300 so intro/outro animations are not clamped mid-way.
+          props.durationInFrames = Math.max(Number(props.durationInFrames) || 300, frame + 1);
+          fs.writeFileSync('props.json', JSON.stringify(props));
+          console.log('props: ' + JSON.stringify(props));
+          JS
+
+      - name: Render still
+        env:
+          COMP: ${{ inputs.composition }}
+          FRAME: ${{ inputs.frame }}
+        run: |
+          mkdir -p out
+          npx remotion still src/index.ts "$COMP" "out/preview-frame-$FRAME.png" \
+            --props=props.json \
+            --frame="$FRAME" \
+            --gl=${{ inputs.gl }} \
+            --scale=${{ inputs.scale }} \
+            --overwrite
+          ls -lh out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: out/*.png
+          retention-days: 14
+          if-no-files-found: error

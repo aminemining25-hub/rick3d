@@ -1,0 +1,26 @@
+{
+  "name": "rick3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RicksClips-style 3D-set + 2D-stickman vertical shorts. Topic in -> 60s video out. Remotion + Three.js + Kokoro.",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "compositions": "remotion compositions src/index.ts",
+    "still": "remotion still src/index.ts Rick3D out/frame.png --frame=90 --gl=swangle",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Topic -> script (STYLE-BIBLE beat map) -> plan.json.
+
+Usage:
+  python3 scripts/plan_from_topic.py --topic "Why X..." --out plans/topic.json
+  python3 scripts/plan_from_topic.py --script-file script.txt --set night-camp --out plans/x.json
+
+Writes a Plan with beats timed by estimated speech (2.6 wps). The render uses
+those times; when Kokoro word timings exist they override the caption sync.
+"""
+import argparse, json, re, sys
+from pathlib import Path
+
+FPS = 30
+
+def beats_from_script(script: str, default_set: str):
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", script.strip()) if s.strip()]
+    beats, t = [], 0.0
+    # camera/set hints by keyword (keeps the replica variety the refs use)
+    SET_MAP = [
+        (("toilet", "flush"), "station-bathroom"),
+        (("mission control", "navigator", "radio", "drifting", "course"), "station-control"),
+        (("samurai", "bomb", "camp", "fire"), "night-camp"),
+        (("steering", "wheel"), "car-interior"),
+        (("car", "taxi", "driver", "traffic"), "city-street"),
+        (("earth", "orbit", "ship"), "earth-orbit"),
+        (("spaceship", "astronaut", "space", "gps", "stars", "home", "lost"), "earth-orbit"),
+    ]
+    def pick_set(text):
+        low = text.lower()
+        for keys, s in SET_MAP:
+            if any(k in low for k in keys):
+                return s
+        return default_set
+    cam_cycle = ["wide", "medium", "close", "medium", "insert", "medium", "close", "pushin"]
+    for i, s in enumerate(sentences):
+        dur = max(1.6, len(s.split()) / 2.6)
+        beats.append({
+            "at": round(t, 2), "dur": round(dur, 2),
+            "set": pick_set(s), "cam": cam_cycle[i % len(cam_cycle)],
+            "say": s,
+            "actors": [{
+                "id": "hero", "pos": [0, -0.6, 0], "scale": 1.0,
+                "hair": "#6b4a2b", "hairStyle": "cap",
+                "outfitStyle": "tunic", "outfit": "#3d6fb4", "trim": "#ffffff",
+                "pose": "talk" if i % 3 == 0 else "idle",
+                "gesture": "point" if "?" in s else "none",
+            }],
+            "note": ""
+        })
+        t += dur
+    return beats
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--topic", default="")
+    ap.add_argument("--script-file", default="")
+    ap.add_argument("--set", default="city-street")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--voice", default="am_adam")
+    a = ap.parse_args()
+    if a.script_file:
+        script = Path(a.script_file).read_text(encoding="utf-8").strip()
+    elif a.topic:
+        # Hook template from the refs: conditional/result-first, then "You see,..."
+        script = (f"If you do this wrong, you'll never come back. You see, {a.topic} "
+                  f"happens for one reason nobody expects. So tonight they'll be told not to. "
+                  f"But how do you get lost from one small mistake? Well, it works like this. "
+                  f"Every safety feature makes you feel a little safer, so you act a little worse.")
+    else:
+        sys.exit("pass --topic or --script-file")
+    words = len(script.split())
+    if not (150 <= words <= 260):
+        print(f"WARN: {words} words — refs run 180-230. Adjust the script.", file=sys.stderr)
+    plan = {"title": a.topic or Path(a.script_file).stem, "voice": a.voice,
+            "beats": beats_from_script(script, a.set)}
+    out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(plan, indent=2), encoding="utf-8")
+    total = sum(b["dur"] for b in plan["beats"])
+    print(f"{out}: {len(plan['beats'])} beats, ~{total:.1f}s, {words} words")
+
+if __name__ == "__main__":
+    main()

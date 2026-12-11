@@ -1,0 +1,264 @@
+name: render
+
+# Split a Remotion render across N free GitHub-hosted runners, then stitch the
+# chunks back into one mp4. Public repos get 4 vCPU / 16 GB / 14 GB SSD per job
+# and unlimited minutes, but every job is capped at 6 hours and has no GPU —
+# which is why the work is chunked by frame range.
+
+run-name: render ${{ inputs.composition }} · ${{ inputs.duration }}f · ${{ inputs.chunks }} jobs
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition ID (run `npm run compositions` to list)"
+        required: true
+        default: Rick3D
+      duration:
+        description: "Total frames"
+        required: true
+        default: "300"
+      fps:
+        description: "Frames per second"
+        required: true
+        default: "30"
+      chunks:
+        description: "How many parallel jobs to split the frames across"
+        required: true
+        default: "4"
+      concurrency:
+        description: "Chrome tabs per job (keep at 2 for WebGL stability)"
+        required: true
+        default: "2"
+      crf:
+        description: "H.264 quality (lower = better, 16-23 is sane)"
+        required: true
+        default: "18"
+      scale:
+        description: "Output scale, e.g. 0.5 for half resolution"
+        required: true
+        default: "1"
+      gl:
+        description: "WebGL backend: swangle | angle | swiftshader | egl"
+        required: true
+        default: swangle
+      props:
+        description: 'JSON props passed to the composition, e.g. {"title":"ORBIT"}'
+        required: false
+        default: "{}"
+      plan:
+        description: "Plan JSON path under plans/, e.g. plans/flush.json (used when props has no plan)"
+        required: false
+        default: "plans/flush.json"
+      publish_release:
+        description: "Also attach the mp4 to a GitHub Release (permanent URL, costs no minutes)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Work out the frame ranges
+  # ---------------------------------------------------------------------------
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.split.outputs.matrix }}
+      total: ${{ steps.split.outputs.total }}
+    steps:
+      - name: Split frames into chunks
+        id: split
+        env:
+          DURATION: ${{ inputs.duration }}
+          CHUNKS: ${{ inputs.chunks }}
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          const total = Math.max(1, parseInt(process.env.DURATION, 10) || 300);
+          const wanted = Math.max(1, parseInt(process.env.CHUNKS, 10) || 1);
+          const chunks = Math.min(wanted, total);
+          const per = Math.ceil(total / chunks);
+          const include = [];
+          for (let i = 0; i < chunks; i++) {
+            const start = i * per;
+            const end = Math.min(total - 1, start + per - 1);
+            if (start > end) break;
+            include.push({index: i, start, end, frames: end - start + 1});
+          }
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `total=${total}\n`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify({include})}\n`);
+          console.log(`${total} frames over ${include.length} jobs:`);
+          for (const c of include) console.log(`  job ${c.index}: frames ${c.start}-${c.end} (${c.frames})`);
+          JS
+
+  # ---------------------------------------------------------------------------
+  # 2. Render each frame range on its own runner
+  # ---------------------------------------------------------------------------
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Chrome system libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libgbm1 libxkbcommon0 libasound2t64 2>/dev/null \
+            || sudo apt-get install -y -qq libnss3 libgbm1 libxkbcommon0 libasound2 2>/dev/null \
+            || true
+
+      - name: Install dependencies
+        run: corepack enable && pnpm install --frozen-lockfile=false --ignore-scripts
+
+      - name: Download Chrome Headless Shell
+        run: npx remotion browser ensure || true
+
+      - name: Fetch Kokoro model
+        run: |
+          mkdir -p kokoro-models
+          if [ ! -f kokoro-models/kokoro-v1.0.onnx ]; then
+            curl -sL -o kokoro-models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/v1.0.0/kokoro-v1.0.onnx
+            curl -sL -o kokoro-models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/v1.0.0/voices-v1.0.bin
+          fi
+          ls -lh kokoro-models/
+
+      - name: Generate voiceover if missing
+        run: |
+          NAME=$(basename "${{ inputs.plan }}" .json 2>/dev/null || echo flush)
+          if [ ! -f "public/voices/$NAME.wav" ]; then
+            pip install --quiet kokoro-onnx soundfile 2>/dev/null || pip install --quiet soundfile
+            python3 scripts/kokoro_tts.py --plan "${{ inputs.plan }}" --out "public/voices/$NAME.wav" || python3 scripts/kokoro_tts.py --plan "${{ inputs.plan }}" --out "public/voices/$NAME.wav" --estimate
+          fi
+
+      - name: Build props
+        env:
+          INPUT_PROPS: ${{ inputs.props }}
+          PLAN_PATH: ${{ inputs.plan }}
+          DURATION: ${{ inputs.duration }}
+          FPS: ${{ inputs.fps }}
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          let props = {};
+          try {
+            props = JSON.parse(process.env.INPUT_PROPS || '{}');
+          } catch (e) {
+            try { props.plan = require('./' + process.env.PLAN_PATH); }
+            catch (e2) { console.error('::error::props input is not valid JSON: ' + e.message); process.exit(1); }
+          }
+          if (!props.plan) {
+            try { props.plan = require('./' + process.env.PLAN_PATH); } catch (e) { console.error('::error::plan not found: ' + process.env.PLAN_PATH); process.exit(1); }
+          }
+          const nm = (process.env.PLAN_PATH.split('/').pop()||'video').replace(/\.json$/,'');
+          props.plan.audioSrc = 'voices/' + nm + '.wav';
+          props.plan.wordsSrc = 'voices/' + nm + '.json';
+          props.durationInFrames = parseInt(process.env.DURATION, 10) || 2400;
+          props.fps = parseInt(process.env.FPS, 10);
+          fs.writeFileSync('props.json', JSON.stringify(props));
+          console.log('props: ' + JSON.stringify(props));
+          JS
+
+      - name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+        env:
+          COMP: ${{ inputs.composition }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts "$COMP" "out/chunk-${{ matrix.index }}.mp4" \
+            --props=props.json \
+            --frames=${{ matrix.start }}-${{ matrix.end }} \
+            --gl=${{ inputs.gl }} \
+            --concurrency=${{ inputs.concurrency }} \
+            --crf=${{ inputs.crf }} \
+            --scale=${{ inputs.scale }} \
+            --overwrite
+
+      - name: Show chunk size
+        if: always()
+        run: ls -lh out/ || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.index }}
+          path: out/chunk-${{ matrix.index }}.mp4
+          retention-days: 7
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------------------
+  # 3. Stitch the chunks together (stream copy, no re-encode)
+  # ---------------------------------------------------------------------------
+  stitch:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: chunks
+
+      # ffmpeg was dropped from the runner image; Remotion ships its own copy but
+      # the stitcher needs the CLI on PATH.
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Concatenate chunks
+        run: |
+          cd chunks
+          ls -1 chunk-*.mp4 | sort -t- -k2 -n | sed "s|^|file '$PWD/|; s|\$|'|" > list.txt
+          cat list.txt
+          ffmpeg -hide_banner -loglevel warning -y -f concat -safe 0 -i list.txt -c copy ../final.mp4 \
+            || ffmpeg -hide_banner -loglevel warning -y -f concat -safe 0 -i list.txt -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac ../final.mp4
+          cd ..
+          ls -lh final.mp4
+          ffprobe -v error -show_entries format=duration,size,bit_rate -of default=noprint_wrappers=1 final.mp4
+
+      - name: Summary
+        run: |
+          {
+            echo "### Render finished"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| composition | \`${{ inputs.composition }}\` |"
+            echo "| frames | ${{ inputs.duration }} @ ${{ inputs.fps }} fps |"
+            echo "| jobs | ${{ inputs.chunks }} |"
+            echo "| size | $(du -h final.mp4 | cut -f1) |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-video
+          path: final.mp4
+          retention-days: 30
+
+      - name: Attach to a release
+        if: inputs.publish_release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: render-${{ github.run_number }}
+          name: ${{ inputs.composition }} · run ${{ github.run_number }}
+          body: |
+            ${{ inputs.duration }} frames @ ${{ inputs.fps }} fps, split over ${{ inputs.chunks }} jobs.
+            props: `${{ inputs.props }}`
+          files: final.mp4
+          prerelease: true
+          token: ${{ secrets.GITHUB_TOKEN }}

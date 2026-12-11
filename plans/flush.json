@@ -1,0 +1,474 @@
+{
+  "title": "flush-script",
+  "voice": "am_adam",
+  "beats": [
+    {
+      "at": 0.0,
+      "dur": 5.77,
+      "set": "station-bathroom",
+      "cam": "wide",
+      "say": "If you flush the toilet on a spaceship, you'll never make it back to Earth.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "talk",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 5.77,
+      "dur": 4.62,
+      "set": "station-bathroom",
+      "cam": "medium",
+      "say": "You see, mission control tells astronauts exactly when they're allowed to flush.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 10.38,
+      "dur": 5.0,
+      "set": "station-bathroom",
+      "cam": "close",
+      "say": "So, when tonight's order is no flushing, the new guy rolls his eyes.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 15.38,
+      "dur": 1.6,
+      "set": "station-bathroom",
+      "cam": "medium",
+      "say": "It's a toilet.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "talk",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 16.98,
+      "dur": 1.92,
+      "set": "city-street",
+      "cam": "insert",
+      "say": "What's it going to do?",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "point"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 18.91,
+      "dur": 4.62,
+      "set": "station-bathroom",
+      "cam": "medium",
+      "say": "That night, while everyone's asleep, he floats to the back and flushes.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 23.52,
+      "dur": 8.08,
+      "set": "station-control",
+      "cam": "close",
+      "say": "The next morning, the navigator looks out the window and there are hundreds of new stars glittering right beside the ship.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "talk",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 31.6,
+      "dur": 2.31,
+      "set": "earth-orbit",
+      "cam": "pushin",
+      "say": "Stars that aren't on any map.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 33.91,
+      "dur": 1.6,
+      "set": "station-control",
+      "cam": "wide",
+      "say": "Then the radio crackles.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 35.51,
+      "dur": 1.6,
+      "set": "station-control",
+      "cam": "medium",
+      "say": "You're drifting off course.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "talk",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 37.11,
+      "dur": 1.6,
+      "set": "station-bathroom",
+      "cam": "close",
+      "say": "Who flushed?",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "point"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 38.71,
+      "dur": 4.62,
+      "set": "earth-orbit",
+      "cam": "medium",
+      "say": "And every hour they drift, they're another few thousand miles from home.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 43.32,
+      "dur": 3.46,
+      "set": "station-bathroom",
+      "cam": "insert",
+      "say": "But how do you get lost from one flush?",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "talk",
+          "gesture": "point"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 46.78,
+      "dur": 2.69,
+      "set": "station-bathroom",
+      "cam": "medium",
+      "say": "Well, a spaceship toilet doesn't have pipes.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 49.48,
+      "dur": 8.08,
+      "set": "station-bathroom",
+      "cam": "close",
+      "say": "It's just a hose that sprays straight out into space and every flush kicks the ship sideways like a tiny rocket.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 57.55,
+      "dur": 10.0,
+      "set": "earth-orbit",
+      "cam": "pushin",
+      "say": "The second that spray hits space, it boils and freezes into millions of tiny ice crystals that catch the sun and glitter right beside the ship.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "talk",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 67.55,
+      "dur": 5.0,
+      "set": "earth-orbit",
+      "cam": "wide",
+      "say": "So much like stars that even astronauts can't tell which ones are real.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "at": 72.55,
+      "dur": 7.69,
+      "set": "earth-orbit",
+      "cam": "medium",
+      "say": "And because there's no GPS out here, the only way to find home is by lining up the real stars.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "outfitStyle": "tunic",
+          "outfit": "#3d6fb4",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": ""
+    }
+  ]
+}
