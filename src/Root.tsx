@@ -10,12 +10,11 @@ const HEIGHT = 1920;
 
 async function loadWords(plan: Plan): Promise<WordTiming[]> {
   if (plan.wordsSrc) {
-    try {
-      try { const res = await fetch(staticFile(plan.wordsSrc)); if (res.ok) return (await res.json()) as WordTiming[]; } catch {}
-      try { const res = await fetch(plan.wordsSrc);
-      if (res.ok) return (await res.json()) as WordTiming[];
-    } catch {
-      /* fall through to evenly-timed estimate */
+    for (const url of [staticFile(plan.wordsSrc), plan.wordsSrc]) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) return (await res.json()) as WordTiming[];
+      } catch { /* try next / fall through */ }
     }
   }
   const text = plan.beats.map((b) => b.say ?? '').join(' ');
