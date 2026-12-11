@@ -36,3 +36,9 @@ bash scripts/preview.sh plans/flush.json 90   # still-frame critique check
 Add a component in `src/scenes/sets.tsx`, register it in `SetWorld`, and the
 plan builder will route beats to it by keyword. Keep the lighting presets:
 night = deep blue + practicals, day = bright sky + warm key, interior = cool tiles.
+
+## First full render
+`output/rick3d-flush-60s.mp4` — 80.4s, 1080x1920, 6-chunk GH Actions render
+(run 48691196230), real Kokoro VO (am_adam). Preview stills in `previews/`.
+Topic -> video: `python3 scripts/plan_from_topic.py --script-file <script.txt> --out plans/<x>.json`
+then dispatch `render.yml` with `-f plan=plans/<x>.json -f duration=<frames> -f chunks=6`.
