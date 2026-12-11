@@ -78,7 +78,7 @@ function Face({pose, talkPulse}: {pose: Pose; talkPulse: number}) {
   const smug = pose === 'smug';
   const shock = pose === 'shock';
   const calm = pose === 'calm';
-  const browY = angry ? -0.10 : shock ? -0.17 : -0.06;
+  const browY = angry ? -0.06 : shock ? -0.10 : -0.08;
   const mouthOpen = pose === 'talk' ? 0.25 + talkPulse * 0.75 : pose === 'shock' ? 0.9 : 0;
   const arc = (x0: number, x1: number, y: number, bulge: number, z: number) => {
     const pts: [number, number][] = [];
@@ -104,8 +104,8 @@ function Face({pose, talkPulse}: {pose: Pose; talkPulse: number}) {
         </>
       ) : (
         <>
-          <EllipseDisc x={-0.14} y={0} z={0.06} rx={0.045} ry={smug ? 0.02 : 0.06} color={INK} />
-          <EllipseDisc x={0.14} y={0} z={0.06} rx={0.045} ry={smug ? 0.02 : 0.06} color={INK} />
+          <EllipseDisc x={-0.14} y={0.04} z={0.06} rx={0.05} ry={smug ? 0.018 : 0.055} color={INK} />
+          <EllipseDisc x={0.14} y={0.04} z={0.06} rx={0.05} ry={smug ? 0.018 : 0.055} color={INK} />
         </>
       )}
       {/* brows */}
@@ -122,11 +122,11 @@ function Face({pose, talkPulse}: {pose: Pose; talkPulse: number}) {
       )}
       {/* mouth */}
       {pose === 'angry' ? (
-        <FlatShape points={arc(-0.13, 0.13, 0.20, -0.05, 0.06)} color={INK} z={0.06} />
+        <FlatShape points={arc(-0.13, 0.13, 0.26, -0.05, 0.06)} color={INK} z={0.06} />
       ) : mouthOpen > 0.05 ? (
-        <EllipseDisc x={0} y={0.18} z={0.06} rx={0.07 + mouthOpen * 0.05} ry={0.03 + mouthOpen * 0.075} color={INK} />
+        <EllipseDisc x={0} y={0.24} z={0.06} rx={0.07 + mouthOpen * 0.05} ry={0.03 + mouthOpen * 0.075} color={INK} />
       ) : (
-        <FlatShape points={arc(-0.10, 0.10, 0.17, 0.05, 0.06)} color={INK} z={0.06} />
+        <FlatShape points={arc(-0.10, 0.10, 0.23, 0.05, 0.06)} color={INK} z={0.06} />
       )}
     </group>
   );
@@ -137,15 +137,15 @@ function Hair({style, color}: {style?: string; color?: string}) {
   if (style === 'bun') {
     return (
       <group>
-        <FlatShape points={[[-0.52, -0.05], [-0.40, -0.34], [-0.15, -0.48], [0.15, -0.48], [0.40, -0.34], [0.52, -0.05], [0.38, 0.08], [0, -0.04], [-0.38, 0.08]]} color={color} z={0.05} />
+        <FlatShape points={[[-0.52, -0.14], [-0.40, -0.36], [-0.15, -0.50], [0.15, -0.50], [0.40, -0.36], [0.52, -0.14], [0.36, -0.20], [0, -0.28], [-0.36, -0.20]]} color={color} z={0.05} />
         <Ring x={0} y={-0.52} z={0.05} r={0.15} t={0.16} color={color} />
       </group>
     );
   }
   if (style === 'spiky') {
-    return <FlatShape points={[[-0.52, 0.05], [-0.30, -0.38], [-0.12, -0.18], [0.02, -0.44], [0.16, -0.20], [0.32, -0.40], [0.52, 0.05], [0.30, -0.08], [0, -0.14], [-0.30, -0.08]]} color={color} z={0.05} />;
+    return <FlatShape points={[[-0.52, -0.10], [-0.30, -0.40], [-0.12, -0.22], [0.02, -0.46], [0.16, -0.24], [0.32, -0.42], [0.52, -0.10], [0.30, -0.20], [0, -0.26], [-0.30, -0.20]]} color={color} z={0.05} />;
   }
-  return <FlatShape points={[[-0.52, -0.02], [-0.42, -0.34], [-0.15, -0.48], [0.15, -0.48], [0.42, -0.34], [0.52, -0.02], [0.38, 0.10], [0, -0.06], [-0.38, 0.10]]} color={color} z={0.05} />;
+  return <FlatShape points={[[-0.52, -0.14], [-0.42, -0.36], [-0.15, -0.50], [0.15, -0.50], [0.42, -0.36], [0.52, -0.14], [0.36, -0.20], [0, -0.28], [-0.36, -0.20]]} color={color} z={0.05} />;
 }
 
 function Costume({style, color, trim}: {style?: string; color?: string; trim?: string}) {
@@ -154,11 +154,10 @@ function Costume({style, color, trim}: {style?: string; color?: string; trim?: s
   return (
     <group>
       {/* torso: rounded pill approximated by capsule (flat-ish, thin z) */}
-      <mesh position={[0, -0.39, 0]} scale={[1, 1, 0.12]}>
-        <capsuleGeometry args={[0.30, 0.34, 6, 18]} />
+      <mesh position={[0, -0.42, 0]} scale={[1, 1, 0.12]}>
+        <capsuleGeometry args={[0.27, 0.46, 6, 18]} />
         <meshBasicMaterial color={c} toneMapped={false} side={THREE.DoubleSide} />
       </mesh>
-      <Ring x={0} y={-0.39} z={0.045} r={0.30} t={0.05} color={OUTLINE} />
       {style === 'vest' && (
         <mesh position={[0, -0.26, 0.05]}>
           <planeGeometry args={[0.58, 0.16]} />
@@ -228,18 +227,18 @@ export const Stickman: React.FC<StickmanProps> = (props) => {
   return (
     <group position={[0, bob, 0]} rotation={[0, 0, sway]} scale={[1, -1, 1]}>
       {/* legs */}
-      <Bar x1={-0.12} y1={0} x2={-0.16} y2={0.62} w={0.09} color={LIMB} z={-0.01} />
-      <Bar x1={0.12} y1={0} x2={0.16} y2={0.62} w={0.09} color={LIMB} z={-0.01} />
+      <Bar x1={-0.12} y1={0} x2={-0.16} y2={0.62} w={0.075} color={LIMB} z={-0.01} />
+      <Bar x1={0.12} y1={0} x2={0.16} y2={0.62} w={0.075} color={LIMB} z={-0.01} />
       <EllipseDisc x={-0.16} y={0.64} z={0} rx={0.07} ry={0.07} color={LIMB} />
       <EllipseDisc x={0.16} y={0.64} z={0} rx={0.07} ry={0.07} color={LIMB} />
       {/* arms */}
-      <group position={[-0.30, -0.18, -0.01]} rotation={[0, 0, armAngles.left]}>
-        <Bar x1={0} y1={0} x2={0} y2={0.52} w={0.08} color={LIMB} />
-        <EllipseDisc x={0} y={0.55} z={0} rx={0.07} ry={0.07} color={OUTLINE} />
+      <group position={[-0.27, -0.52, -0.01]} rotation={[0, 0, armAngles.left]}>
+        <Bar x1={0} y1={0} x2={0} y2={0.44} w={0.07} color={LIMB} />
+        <EllipseDisc x={0} y={0.47} z={0} rx={0.06} ry={0.06} color={OUTLINE} />
       </group>
-      <group position={[0.30, -0.18, -0.01]} rotation={[0, 0, armAngles.right]}>
-        <Bar x1={0} y1={0} x2={0} y2={0.52} w={0.08} color={LIMB} />
-        <EllipseDisc x={0} y={0.55} z={0} rx={0.07} ry={0.07} color={OUTLINE} />
+      <group position={[0.27, -0.52, -0.01]} rotation={[0, 0, armAngles.right]}>
+        <Bar x1={0} y1={0} x2={0} y2={0.44} w={0.07} color={LIMB} />
+        <EllipseDisc x={0} y={0.47} z={0} rx={0.06} ry={0.06} color={OUTLINE} />
       </group>
       <Costume style={props.outfitStyle} color={props.outfit} trim={props.trim} />
       <Bar x1={0} y1={-0.72} x2={0} y2={-0.84} w={0.08} color={LIMB} />

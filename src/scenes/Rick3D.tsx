@@ -23,7 +23,7 @@ const CameraRig: React.FC<{beat: Beat; localT: number}> = ({beat, localT}) => {
   const {camera} = useThree();
   const drift = Math.sin(localT * 0.55) * 0.12;
   const push = Math.min(1, localT / Math.max(0.001, beat.dur)) * 0.55;
-  const from = beat.cam === 'close' ? [0.3, 0.6, 2.6] : beat.cam === 'insert' ? [0, 0.2, 3.2] : beat.cam === 'wide' ? [0, 0.9, 8.4] : beat.cam === 'pushin' ? [0, 0.7, 7.2] : [0, 0.55, 5.6];
+  const from = beat.cam === 'close' ? [0.25, 1.0, 3.0] : beat.cam === 'insert' ? [0, 0.2, 3.0] : beat.cam === 'wide' ? [0, 0.8, 7.0] : beat.cam === 'pushin' ? [0, 0.7, 6.0] : [0, 0.55, 4.4];
   const to = beat.cam === 'wide' ? [0, 0.9, 7.4] : [from[0] * 0.4, from[1] * 0.85, from[2] - 0.9];
   const k = Easing.inOut(Easing.ease)(Math.min(1, localT / Math.max(0.001, beat.dur)));
   camera.position.set(
@@ -31,7 +31,7 @@ const CameraRig: React.FC<{beat: Beat; localT: number}> = ({beat, localT}) => {
     THREE.MathUtils.lerp(from[1], to[1], k) + Math.sin(localT * 0.8) * 0.03,
     THREE.MathUtils.lerp(from[2], to[2], k) - push * 0.25,
   );
-  const lookY = beat.cam === 'close' ? 0.1 : beat.cam === 'insert' ? -0.4 : 0.2;
+  const lookY = beat.cam === 'close' ? 0.65 : beat.cam === 'insert' ? -0.4 : beat.cam === 'wide' ? 0.15 : 0.0;
   camera.lookAt(0, lookY, 0);
   return null;
 };
