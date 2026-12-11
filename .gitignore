@@ -4,3 +4,4 @@ previews/
 kokoro-models/
 *.log
 pnpm-lock.yaml
+__pycache__/
