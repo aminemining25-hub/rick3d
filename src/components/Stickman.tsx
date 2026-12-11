@@ -156,7 +156,7 @@ function Costume({style, color, trim}: {style?: string; color?: string; trim?: s
       {/* torso: rounded pill approximated by capsule (flat-ish, thin z) */}
       <mesh position={[0, -0.39, 0]} scale={[1, 1, 0.12]}>
         <capsuleGeometry args={[0.30, 0.34, 6, 18]} />
-        <meshBasicMaterial color={c} toneMapped={false} />
+        <meshBasicMaterial color={c} toneMapped={false} side={THREE.DoubleSide} />
       </mesh>
       <Ring x={0} y={-0.39} z={0.045} r={0.30} t={0.05} color={OUTLINE} />
       {style === 'vest' && (
@@ -226,7 +226,7 @@ export const Stickman: React.FC<StickmanProps> = (props) => {
   }, [gesture, frame]);
 
   return (
-    <group position={[0, bob, 0]} rotation={[0, 0, sway]}>
+    <group position={[0, bob, 0]} rotation={[0, 0, sway]} scale={[1, -1, 1]}>
       {/* legs */}
       <Bar x1={-0.12} y1={0} x2={-0.16} y2={0.62} w={0.09} color={LIMB} z={-0.01} />
       <Bar x1={0.12} y1={0} x2={0.16} y2={0.62} w={0.09} color={LIMB} z={-0.01} />

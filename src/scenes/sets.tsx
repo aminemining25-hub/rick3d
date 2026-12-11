@@ -156,7 +156,7 @@ export const EarthOrbit: React.FC = () => {
 };
 
 export const StationInterior: React.FC<{variant?: 'control' | 'bathroom' | 'corridor'}> = ({variant = 'control'}) => {
-  const wall = useMemo(() => textures.wallTile(variant === 'bathroom' ? '#16283e' : '#1b2130'), [variant]);
+  const wall = useMemo(() => textures.wallTile(variant === 'bathroom' ? '#33567e' : '#232c42'), [variant]);
   const floor = useMemo(() => variant === 'bathroom' ? textures.checker() : textures.wallTile('#232a3d'), [variant]);
   const fc = floor.clone(); fc.repeat.set(4, 4);
   const wc = wall.clone(); wc.repeat.set(3, 2);
@@ -177,9 +177,9 @@ export const StationInterior: React.FC<{variant?: 'control' | 'bathroom' | 'corr
   if (variant === 'bathroom') {
     return (
       <group>
-        <Box pos={[0, 1.6, -2.6]} size={[10, 6.5, 0.3]} tex={wc} color="#7d9cc4" roughness={0.45} />
+        <Box pos={[0, 1.6, -2.6]} size={[10, 6.5, 0.3]} tex={wc} color="#e6eef8" roughness={0.45} />
         <Box pos={[0, -1.5, 1.4]} size={[10, 0.2, 7]} tex={fc} color="#ffffff" />
-        <mesh position={[-2.8, 2.4, -2.4]}><planeGeometry args={[2.6, 2.2]} /><meshBasicMaterial color="#0a1430" /></mesh>
+        <mesh position={[-2.8, 2.4, -2.4]}><planeGeometry args={[2.6, 2.2]} /><meshBasicMaterial map={textures.starfield()} /></mesh>
         {/* toilet */}
         <group position={[2.3, -1.5, -1.8]}>
           <mesh position={[0, 0.55, 0]} castShadow><cylinderGeometry args={[0.42, 0.34, 0.7, 20]} /><meshStandardMaterial color="#eef1f6" roughness={0.25} /></mesh>
@@ -322,15 +322,15 @@ export const SetLighting: React.FC<{set: SetId}> = ({set}) => {
   const interior = set.startsWith('station') || set === 'car-interior';
   return (
     <>
-      <ambientLight intensity={night ? 0.35 : interior ? 0.55 : 0.75} color={night ? '#8aa4d8' : '#ffffff'} />
+      <ambientLight intensity={night ? 0.5 : interior ? 1.0 : 0.95} color={night ? '#8aa4d8' : '#ffffff'} />
       <directionalLight
         position={night ? [-4, 6, 4] : [5, 8, 6]}
-        intensity={night ? 0.7 : 2.2}
+        intensity={night ? 0.9 : 2.8}
         color={night ? '#bcd0ff' : '#fff2dd'}
         castShadow
         shadow-mapSize={[1024, 1024]}
       />
-      {interior && <pointLight position={[0, 3.4, 2.5]} intensity={14} distance={14} color="#cfe4ff" />}
+      {interior && <pointLight position={[0, 3.4, 2.5]} intensity={30} distance={16} color="#cfe4ff" />}
       {set === 'city-street' && <pointLight position={[0, 4, 3]} intensity={10} distance={16} color="#ffe9c4" />}
     </>
   );
