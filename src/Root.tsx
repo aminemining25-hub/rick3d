@@ -1,5 +1,5 @@
 import React from 'react';
-import {Composition, continueRender, delayRender} from 'remotion';
+import {Composition, continueRender, delayRender, staticFile} from 'remotion';
 import type {Plan} from './lib/types';
 import {evenlyTimed, estimateSeconds, type WordTiming} from './lib/words';
 import {Rick3D} from './scenes/Rick3D';
@@ -11,7 +11,8 @@ const HEIGHT = 1920;
 async function loadWords(plan: Plan): Promise<WordTiming[]> {
   if (plan.wordsSrc) {
     try {
-      const res = await fetch(plan.wordsSrc);
+      try { const res = await fetch(staticFile(plan.wordsSrc)); if (res.ok) return (await res.json()) as WordTiming[]; } catch {}
+      try { const res = await fetch(plan.wordsSrc);
       if (res.ok) return (await res.json()) as WordTiming[];
     } catch {
       /* fall through to evenly-timed estimate */
