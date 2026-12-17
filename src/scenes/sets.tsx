@@ -351,9 +351,8 @@ export const RailwayCanyon: React.FC<{time?: number}> = ({time = 0}) => {
               });
         })}
       </React.Fragment>)}
-      <Label pos={[-1.45, 0.95, -1.6]} text="JOINTED RAIL" w={2.6} h={0.62} bg="#18202a" fg="#f2c419" sub="SCHEMATIC • NOT TO SCALE" />
-      <Label pos={[1.45, 0.95, -1.6]} text="WELDED RAIL" w={2.6} h={0.62} bg="#26313b" fg="#ffffff" sub="STABILITY MATTERS" />
-      <Label pos={[-3.85, 0.2, -5.8]} text="CANYON LINE" w={2.5} h={0.7} bg="#26313b" fg="#ffffff" sub="SUMMER HEAT TEST" />
+      <Label pos={[-4.45, 0.9, -7.8]} text="JOINTED LINE" w={1.5} h={0.34} bg="#18202a" fg="#f2c419" />
+      <Label pos={[4.45, 0.9, -7.8]} text="WELDED LINE" w={1.5} h={0.34} bg="#26313b" fg="#ffffff" />
     </group>
   );
 };

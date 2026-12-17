@@ -101,6 +101,18 @@ export const Rick3D: React.FC<{plan: Plan; words: WordTiming[]; audioSrc?: strin
 
       <Caption words={words} />
 
+      {beat.set === 'railway-canyon' && t < 3 && (
+        <div style={{
+          position: 'absolute', top: 150, left: 54, right: 54,
+          textAlign: 'center', color: '#ffffff', fontFamily: 'Arial Black, Arial, sans-serif',
+          fontWeight: 900, fontSize: 82, lineHeight: 0.98, letterSpacing: '-0.035em',
+          WebkitTextStroke: '5px #111820', paintOrder: 'stroke fill',
+          textShadow: '0 7px 0 #111820', pointerEvents: 'none',
+        }}>
+          PERFECT RAILROADS<br />FAIL IN THE HEAT
+        </div>
+      )}
+
       {audioSrc && <Audio src={staticFile(audioSrc)} />}
       <span style={{display: 'none'}}>{durationInFrames}</span>
     </AbsoluteFill>

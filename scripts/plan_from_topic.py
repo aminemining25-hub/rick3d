@@ -61,7 +61,7 @@ def beats_from_script(script: str, default_set: str, wps: float = 2.6):
             "say": s,
             "actors": [
                 hero_for(pick_set(s), i, s),
-            ] + ([{"id": "buddy", "pos": [-1.35, -0.78, -0.6], "scale": 0.92,
+            ] + ([{"id": "buddy", "pos": [1.25 if pick_set(s) == "railway-canyon" else -1.35, -0.78, -0.6], "scale": 0.72 if pick_set(s) == "railway-canyon" else 0.92,
                    "hair": "#2b2b2b", "hairStyle": "spiky",
                    "outfitStyle": "suit", "outfit": "#5a4632", "trim": "#ffffff",
                    "pose": "idle", "gesture": "none"}] if i % 4 == 2 else []),

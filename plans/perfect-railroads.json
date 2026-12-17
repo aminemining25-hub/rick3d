@@ -80,11 +80,11 @@
         {
           "id": "buddy",
           "pos": [
-            -1.35,
+            1.25,
             -0.78,
             -0.6
           ],
-          "scale": 0.92,
+          "scale": 0.72,
           "hair": "#2b2b2b",
           "hairStyle": "spiky",
           "outfitStyle": "suit",
@@ -200,11 +200,11 @@
         {
           "id": "buddy",
           "pos": [
-            -1.35,
+            1.25,
             -0.78,
             -0.6
           ],
-          "scale": 0.92,
+          "scale": 0.72,
           "hair": "#2b2b2b",
           "hairStyle": "spiky",
           "outfitStyle": "suit",
@@ -320,11 +320,11 @@
         {
           "id": "buddy",
           "pos": [
-            -1.35,
+            1.25,
             -0.78,
             -0.6
           ],
-          "scale": 0.92,
+          "scale": 0.72,
           "hair": "#2b2b2b",
           "hairStyle": "spiky",
           "outfitStyle": "suit",
@@ -440,11 +440,11 @@
         {
           "id": "buddy",
           "pos": [
-            -1.35,
+            1.25,
             -0.78,
             -0.6
           ],
-          "scale": 0.92,
+          "scale": 0.72,
           "hair": "#2b2b2b",
           "hairStyle": "spiky",
           "outfitStyle": "suit",
