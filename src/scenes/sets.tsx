@@ -374,8 +374,6 @@ export const RailwayCanyon: React.FC<{time?: number}> = ({time = 0}) => {
           </group>
         ) : null;
       })()}
-      <Label pos={[-4.45, 0.9, -7.8]} text="JOINTED LINE" w={1.5} h={0.34} bg="#18202a" fg="#f2c419" />
-      <Label pos={[4.45, 0.9, -7.8]} text="WELDED LINE" w={1.5} h={0.34} bg="#26313b" fg="#ffffff" />
     </group>
   );
 };
