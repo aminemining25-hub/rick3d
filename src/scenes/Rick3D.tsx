@@ -103,9 +103,9 @@ export const Rick3D: React.FC<{plan: Plan; words: WordTiming[]; audioSrc?: strin
 
       {beat.set === 'railway-canyon' && t < 3 && (
         <div style={{
-          position: 'absolute', top: 150, left: 54, right: 54,
+          position: 'absolute', top: 115, left: 48, right: 48,
           textAlign: 'center', color: '#ffffff', fontFamily: 'Arial Black, Arial, sans-serif',
-          fontWeight: 900, fontSize: 82, lineHeight: 0.98, letterSpacing: '-0.035em',
+          fontWeight: 900, fontSize: 68, lineHeight: 0.98, letterSpacing: '-0.035em',
           WebkitTextStroke: '5px #111820', paintOrder: 'stroke fill',
           textShadow: '0 7px 0 #111820', pointerEvents: 'none',
         }}>

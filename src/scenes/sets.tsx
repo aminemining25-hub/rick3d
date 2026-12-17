@@ -351,6 +351,29 @@ export const RailwayCanyon: React.FC<{time?: number}> = ({time = 0}) => {
               });
         })}
       </React.Fragment>)}
+      {/* One locomotive makes both narrated passes; time is derived from the
+          composition clock, so seeking any frame gives the same position. */}
+      {(() => {
+        const firstPass = time >= 21 && time <= 28;
+        const finalPass = time >= 56 && time <= 63.25;
+        const z = firstPass
+          ? THREE.MathUtils.lerp(5, -12, THREE.MathUtils.smoothstep(time, 21, 28))
+          : THREE.MathUtils.lerp(-12, -2.8, THREE.MathUtils.smoothstep(time, 56, 63.25));
+        return (firstPass || finalPass) ? (
+          <group position={[1.45, -0.56, z]}>
+            <Box pos={[0, 0, 0]} size={[0.94, 0.42, 2.15]} color="#9f3b2e" roughness={0.5} metalness={0.22} />
+            <Box pos={[0, 0.30, -0.30]} size={[0.78, 0.50, 0.90]} color="#bd5a3d" roughness={0.48} metalness={0.16} />
+            <Box pos={[0, 0.34, 0.18]} size={[0.62, 0.28, 0.04]} color="#9ac6d6" roughness={0.24} metalness={0.4} />
+            <Box pos={[0, -0.12, 1.05]} size={[0.34, 0.14, 0.08]} color="#f2c419" emissive="#f2c419" emissiveIntensity={0.65} />
+            {[-0.38, 0.38].flatMap((x) => [-0.66, 0.66].map((wheelZ) => (
+              <mesh key={`${x}-${wheelZ}`} position={[x, -0.29, wheelZ]} rotation={[0, Math.PI / 2, 0]} castShadow>
+                <cylinderGeometry args={[0.20, 0.20, 0.11, 16]} />
+                <meshStandardMaterial color="#25282c" metalness={0.55} roughness={0.55} />
+              </mesh>
+            )))}
+          </group>
+        ) : null;
+      })()}
       <Label pos={[-4.45, 0.9, -7.8]} text="JOINTED LINE" w={1.5} h={0.34} bg="#18202a" fg="#f2c419" />
       <Label pos={[4.45, 0.9, -7.8]} text="WELDED LINE" w={1.5} h={0.34} bg="#26313b" fg="#ffffff" />
     </group>

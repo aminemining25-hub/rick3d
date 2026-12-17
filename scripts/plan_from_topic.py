@@ -27,7 +27,8 @@ def hero_for(set_id, i, s):
     elif set_id == "city-street":
         base.update(outfitStyle="vest", outfit="#3d6fb4", trim="#c8e64a")
     elif set_id == "railway-canyon":
-        base.update(outfitStyle="vest", outfit="#b84b32", trim="#f2c418")
+        base.update(pos=[-1.3, -0.78, 0], scale=0.65,
+                    outfitStyle="vest", outfit="#b84b32", trim="#f2c418")
     else:
         base.update(outfitStyle="tunic", outfit="#3d6fb4", trim="#ffffff")
     return base
