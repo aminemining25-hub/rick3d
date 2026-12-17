@@ -23,8 +23,11 @@ const CameraRig: React.FC<{beat: Beat; localT: number}> = ({beat, localT}) => {
   const {camera} = useThree();
   const drift = Math.sin(localT * 0.55) * 0.12;
   const push = Math.min(1, localT / Math.max(0.001, beat.dur)) * 0.55;
-  const from = beat.cam === 'close' ? [0.25, 0.9, 4.4] : beat.cam === 'insert' ? [0, 0.2, 3.0] : beat.cam === 'wide' ? [0, 0.8, 7.0] : beat.cam === 'pushin' ? [0, 0.7, 6.0] : [0, 0.55, 4.4];
-  const to = beat.cam === 'wide' ? [0, 0.9, 7.4] : [from[0] * 0.4, from[1] * 0.85, from[2] - 0.9];
+  const railwayOffset = beat.set === 'railway-canyon' ? 2.8 : 0;
+  const fromBase = beat.cam === 'close' ? [0.25, 0.9, 4.4] : beat.cam === 'insert' ? [0, 0.2, 3.0] : beat.cam === 'wide' ? [0, 0.8, 7.0] : beat.cam === 'pushin' ? [0, 0.7, 6.0] : [0, 0.55, 4.4];
+  const from = [fromBase[0], fromBase[1], fromBase[2] + railwayOffset];
+  const toBase = beat.cam === 'wide' ? [0, 0.9, 7.4] : [from[0] * 0.4, from[1] * 0.85, from[2] - 0.9];
+  const to = [toBase[0], toBase[1], toBase[2] + railwayOffset];
   const k = Easing.inOut(Easing.ease)(Math.min(1, localT / Math.max(0.001, beat.dur)));
   camera.position.set(
     THREE.MathUtils.lerp(from[0], to[0], k) + drift,
