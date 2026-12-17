@@ -311,9 +311,56 @@ export const CarInterior: React.FC = () => {
   );
 };
 
-export type SetId = 'earth-orbit' | 'station-control' | 'station-bathroom' | 'station-corridor' | 'night-camp' | 'city-street' | 'car-interior' | string;
+/** Storybook canyon set for the illustrative jointed-rail sequence. */
+export const RailwayCanyon: React.FC<{time?: number}> = ({time = 0}) => {
+  const summer = THREE.MathUtils.smoothstep(time, 30, 52);
+  const rock = useMemo(() => makeTex((g, w, h) => {
+    g.fillStyle = '#756b63'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 150; i++) {
+      const x = (i * 73) % w, y = (i * 137) % h;
+      g.fillStyle = i % 3 ? 'rgba(35,31,30,0.22)' : 'rgba(226,190,133,0.22)';
+      g.beginPath(); g.ellipse(x, y, 8 + (i % 13), 2 + (i % 5), (i % 9) / 5, 0, Math.PI * 2); g.fill();
+    }
+    g.strokeStyle = 'rgba(27,29,34,0.32)'; g.lineWidth = 4;
+    for (let y = 22; y < h; y += 39) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y - 9); g.stroke(); }
+  }, 512, 512), []);
+  const rt = useMemo(() => { const t = rock.clone(); t.repeat.set(2, 5); return t; }, [rock]);
+  return (
+    <group>
+      {/* Layered canyon walls leave a strong vertical drop behind the track. */}
+      <mesh position={[0, 3.4, -15]}><planeGeometry args={[38, 22]} /><meshBasicMaterial color="#8db6d4" /></mesh>
+      <Box pos={[-5.7, -0.5, -4]} size={[3.3, 15, 22]} tex={rt} color="#b9a18a" roughness={1} />
+      <Box pos={[5.7, -0.5, -4]} size={[3.3, 15, 22]} tex={rt} color="#837568" roughness={1} />
+      <Box pos={[0, -10, -4]} size={[12, 0.35, 22]} color="#252b31" roughness={1} />
+      {/* Two competing lines: the left joints close in the heat; the rival's
+          vulnerable curve moves later in the story. All dimensions are schematic. */}
+      {[-1.45, 1.45].map((center, track) => <React.Fragment key={center}>
+        {Array.from({length: 18}, (_, i) => {
+          const z = 3 - i * 0.86;
+          const buckle = track === 1 ? THREE.MathUtils.smoothstep(time, 49, 57) * Math.exp(-Math.pow((z + 4.3) / 2.5, 2)) : 0;
+          return <Box key={`tie-${track}-${i}`} pos={[center + (track === 1 ? buckle * 0.48 : 0), -1.22, z]} size={[1.85, 0.13, 0.22]} color={i % 2 ? '#76533b' : '#8a6548'} roughness={0.95} />;
+        })}
+        {[-0.43, 0.43].map((offset) => {
+          const x = center + offset;
+          return track === 0
+            ? Array.from({length: 8}, (_, i) => <Box key={`jointed-${offset}-${i}`} pos={[x, -1.05, 2.0 - i * 2.0]} size={[0.16, 0.28, 1.94 + 0.06 * summer]} color="#b9c1c8" roughness={0.3} metalness={0.78} />)
+            : Array.from({length: 16}, (_, i) => {
+                const z = 3 - i * 1.0;
+                const buckle = THREE.MathUtils.smoothstep(time, 49, 57) * Math.exp(-Math.pow((z + 4.3) / 2.5, 2));
+                return <Box key={`welded-${offset}-${i}`} pos={[x + buckle * (offset < 0 ? -0.7 : 0.7), -1.05 + buckle * 0.12, z]} size={[0.16, 0.28, 1.02]} color="#aab3bc" roughness={0.3} metalness={0.78} />;
+              });
+        })}
+      </React.Fragment>)}
+      <Label pos={[-1.45, 0.95, -1.6]} text="JOINTED RAIL" w={2.6} h={0.62} bg="#18202a" fg="#f2c419" sub="SCHEMATIC • NOT TO SCALE" />
+      <Label pos={[1.45, 0.95, -1.6]} text="WELDED RAIL" w={2.6} h={0.62} bg="#26313b" fg="#ffffff" sub="STABILITY MATTERS" />
+      <Label pos={[-3.85, 0.2, -5.8]} text="CANYON LINE" w={2.5} h={0.7} bg="#26313b" fg="#ffffff" sub="SUMMER HEAT TEST" />
+    </group>
+  );
+};
 
-export const SetWorld: React.FC<{set: SetId}> = ({set}) => {
+export type SetId = 'earth-orbit' | 'station-control' | 'station-bathroom' | 'station-corridor' | 'night-camp' | 'city-street' | 'car-interior' | 'railway-canyon' | string;
+
+export const SetWorld: React.FC<{set: SetId; time?: number}> = ({set, time = 0}) => {
   switch (set) {
     case 'earth-orbit': return <EarthOrbit />;
     case 'station-control': return <StationInterior variant="control" />;
@@ -322,6 +369,7 @@ export const SetWorld: React.FC<{set: SetId}> = ({set}) => {
     case 'night-camp': return <NightCamp />;
     case 'city-street': return <CityStreet />;
     case 'car-interior': return <CarInterior />;
+    case 'railway-canyon': return <RailwayCanyon time={time} />;
     default: return <StationInterior variant="control" />;
   }
 };

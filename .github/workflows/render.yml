@@ -142,8 +142,12 @@ jobs:
           KOKORO_MODEL_DIR: kokoro-models
         run: |
           NAME=$(basename "${{ inputs.plan }}" .json 2>/dev/null || echo flush)
-          pip install --quiet kokoro-onnx soundfile 2>/dev/null || true
-          python3 scripts/kokoro_tts.py --plan "${{ inputs.plan }}" --out "public/voices/$NAME.wav" || python3 scripts/kokoro_tts.py --plan "${{ inputs.plan }}" --out "public/voices/$NAME.wav" --estimate
+          if [ -s "public/voices/$NAME.wav" ] && [ -s "public/voices/$NAME.json" ]; then
+            echo "Using supplied voice and caption cues for $NAME"
+          else
+            pip install --quiet kokoro-onnx soundfile 2>/dev/null || true
+            python3 scripts/kokoro_tts.py --plan "${{ inputs.plan }}" --out "public/voices/$NAME.wav" || python3 scripts/kokoro_tts.py --plan "${{ inputs.plan }}" --out "public/voices/$NAME.wav" --estimate
+          fi
 
       - name: Build props
         env:

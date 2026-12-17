@@ -26,11 +26,13 @@ def hero_for(set_id, i, s):
         base.update(outfitStyle="kimono", outfit="#7a2e22", trim="#e8d9b0")
     elif set_id == "city-street":
         base.update(outfitStyle="vest", outfit="#3d6fb4", trim="#c8e64a")
+    elif set_id == "railway-canyon":
+        base.update(outfitStyle="vest", outfit="#b84b32", trim="#f2c418")
     else:
         base.update(outfitStyle="tunic", outfit="#3d6fb4", trim="#ffffff")
     return base
 
-def beats_from_script(script: str, default_set: str):
+def beats_from_script(script: str, default_set: str, wps: float = 2.6):
     sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", script.strip()) if s.strip()]
     beats, t = [], 0.0
     # camera/set hints by keyword (keeps the replica variety the refs use)
@@ -40,6 +42,7 @@ def beats_from_script(script: str, default_set: str):
         (("samurai", "bomb", "camp", "fire"), "night-camp"),
         (("steering", "wheel"), "car-interior"),
         (("car", "taxi", "driver", "traffic"), "city-street"),
+        (("rail", "railroad", "track", "train", "canyon", "steel", "engineer", "heat", "summer"), "railway-canyon"),
         (("earth", "orbit", "ship"), "earth-orbit"),
         (("spaceship", "astronaut", "space", "gps", "stars", "home", "lost"), "earth-orbit"),
     ]
@@ -51,7 +54,7 @@ def beats_from_script(script: str, default_set: str):
         return default_set
     cam_cycle = ["wide", "medium", "close", "medium", "insert", "medium", "close", "pushin"]
     for i, s in enumerate(sentences):
-        dur = max(1.6, len(s.split()) / 2.6)
+        dur = max(1.6, len(s.split()) / wps)
         beats.append({
             "at": round(t, 2), "dur": round(dur, 2),
             "set": pick_set(s), "cam": cam_cycle[i % len(cam_cycle)],
@@ -74,6 +77,8 @@ def main():
     ap.add_argument("--set", default="city-street")
     ap.add_argument("--out", required=True)
     ap.add_argument("--voice", default="am_adam")
+    ap.add_argument("--title", default="")
+    ap.add_argument("--wps", type=float, default=2.6, help="estimated narration pace in words per second")
     a = ap.parse_args()
     if a.script_file:
         script = Path(a.script_file).read_text(encoding="utf-8").strip()
@@ -88,8 +93,8 @@ def main():
     words = len(script.split())
     if not (150 <= words <= 260):
         print(f"WARN: {words} words — refs run 180-230. Adjust the script.", file=sys.stderr)
-    plan = {"title": a.topic or Path(a.script_file).stem, "voice": a.voice,
-            "beats": beats_from_script(script, a.set)}
+    plan = {"title": a.title or a.topic or Path(a.script_file).stem, "voice": a.voice,
+            "beats": beats_from_script(script, a.set, a.wps)}
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(plan, indent=2), encoding="utf-8")
     total = sum(b["dur"] for b in plan["beats"])

@@ -1,0 +1,515 @@
+{
+  "title": "Why Perfect Railroads Don't Work",
+  "voice": "am_adam",
+  "beats": [
+    {
+      "at": 0.0,
+      "dur": 3.0554,
+      "set": "railway-canyon",
+      "cam": "wide",
+      "say": "That perfect railroad looked flawless—right up until the hottest afternoon.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "talk",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "Finished opening composition: canyon, both lines, engineer; hook reads muted."
+    },
+    {
+      "at": 3.0554,
+      "dur": 6.1009,
+      "set": "railway-canyon",
+      "cam": "medium",
+      "say": "You see, two crews are racing to lay track across a canyon, and the first line finished gets the contract.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "idle",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "Establish the race and keep both tracks visible as the camera pushes."
+    },
+    {
+      "at": 9.1563,
+      "dur": 3.0554,
+      "set": "railway-canyon",
+      "cam": "close",
+      "say": "One young engineer leaves tiny spaces between the rail ends.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "idle",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        },
+        {
+          "id": "buddy",
+          "pos": [
+            -1.35,
+            -0.78,
+            -0.6
+          ],
+          "scale": 0.92,
+          "hair": "#2b2b2b",
+          "hairStyle": "spiky",
+          "outfitStyle": "suit",
+          "outfit": "#5a4632",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": "Close insert on the engineer's small rail joints."
+    },
+    {
+      "at": 12.2117,
+      "dur": 1.8352,
+      "set": "railway-canyon",
+      "cam": "medium",
+      "say": "His boss points at the joints.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "talk",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "Boss points at the joints; reaction stays readable."
+    },
+    {
+      "at": 14.0469,
+      "dur": 3.6606,
+      "set": "railway-canyon",
+      "cam": "insert",
+      "say": "“You’re building a broken track.” But the engineer will not close them.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "idle",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "Hold the accusation, then return to the engineer's refusal."
+    },
+    {
+      "at": 17.7075,
+      "dur": 3.353,
+      "set": "railway-canyon",
+      "cam": "medium",
+      "say": "Across the gorge, the rival crew lays a smooth, unbroken line.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "idle",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "Show the rival line as an unbroken parallel route."
+    },
+    {
+      "at": 21.0605,
+      "dur": 2.1328,
+      "set": "railway-canyon",
+      "cam": "close",
+      "say": "Their train glides by without a click.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "talk",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        },
+        {
+          "id": "buddy",
+          "pos": [
+            -1.35,
+            -0.78,
+            -0.6
+          ],
+          "scale": 0.92,
+          "hair": "#2b2b2b",
+          "hairStyle": "spiky",
+          "outfitStyle": "suit",
+          "outfit": "#5a4632",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": "Quiet train passes on the rival line; let the smoothness read."
+    },
+    {
+      "at": 23.1933,
+      "dur": 4.2756,
+      "set": "railway-canyon",
+      "cam": "pushin",
+      "say": "His train rattles over every joint, and the papers call it the clatter line.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "idle",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "Cut back to the jointed line and its clattering train."
+    },
+    {
+      "at": 27.4689,
+      "dur": 1.5872,
+      "set": "railway-canyon",
+      "cam": "wide",
+      "say": "Then summer bears down.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "idle",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "Warm light and the summer shift cue the time change."
+    },
+    {
+      "at": 29.0561,
+      "dur": 2.4404,
+      "set": "railway-canyon",
+      "cam": "medium",
+      "say": "The small spaces shrink as the steel warms.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "talk",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "The joint gaps visibly narrow as the steel warms."
+    },
+    {
+      "at": 31.4965,
+      "dur": 5.8033,
+      "set": "railway-canyon",
+      "cam": "close",
+      "say": "The boss grins: “Still think those gaps were clever?” On the rival track, the rails groan in the sun.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "idle",
+          "gesture": "point",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        },
+        {
+          "id": "buddy",
+          "pos": [
+            -1.35,
+            -0.78,
+            -0.6
+          ],
+          "scale": 0.92,
+          "hair": "#2b2b2b",
+          "hairStyle": "spiky",
+          "outfitStyle": "suit",
+          "outfit": "#5a4632",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": "Boss reacts, then frame the rival rails as they begin to strain."
+    },
+    {
+      "at": 37.2998,
+      "dur": 4.2756,
+      "set": "railway-canyon",
+      "cam": "medium",
+      "say": "Steel expands when heated; if that movement is restrained, forces build along the rail.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "idle",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "Mechanism insert: thermal expansion, restrained rail, lateral force."
+    },
+    {
+      "at": 41.5754,
+      "dur": 5.1883,
+      "set": "railway-canyon",
+      "cam": "insert",
+      "say": "And on curved track with weak lateral support, heat can help push a track out of line.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "talk",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "Pull back to the vulnerable curve and its limited lateral support."
+    },
+    {
+      "at": 46.7637,
+      "dur": 2.4404,
+      "set": "railway-canyon",
+      "cam": "medium",
+      "say": "The first engineer’s joints close one by one.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "idle",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "The engineer's illustrative joints close as heat builds."
+    },
+    {
+      "at": 49.2041,
+      "dur": 3.0554,
+      "set": "railway-canyon",
+      "cam": "close",
+      "say": "Across the canyon, the other line starts to snake sideways.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "idle",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        },
+        {
+          "id": "buddy",
+          "pos": [
+            -1.35,
+            -0.78,
+            -0.6
+          ],
+          "scale": 0.92,
+          "hair": "#2b2b2b",
+          "hairStyle": "spiky",
+          "outfitStyle": "suit",
+          "outfit": "#5a4632",
+          "trim": "#ffffff",
+          "pose": "idle",
+          "gesture": "none"
+        }
+      ],
+      "note": "Rival line shifts sideways at the curve; one controlled visual peak."
+    },
+    {
+      "at": 52.2595,
+      "dur": 7.3211,
+      "set": "railway-canyon",
+      "cam": "pushin",
+      "say": "But this is a storybook simplification: modern continuously welded rail is managed with installation temperature, anchoring, and track stability—not a gap at every joint.",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "talk",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "Readable qualification: modern continuously welded rail needs managed stability."
+    },
+    {
+      "at": 59.5806,
+      "dur": 3.6606,
+      "set": "railway-canyon",
+      "cam": "wide",
+      "say": "And as the locomotive reaches the bend, the rail begins to move…",
+      "actors": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            -0.78,
+            0
+          ],
+          "scale": 1.0,
+          "hair": "#6b4a2b",
+          "hairStyle": "cap",
+          "pose": "idle",
+          "gesture": "none",
+          "outfitStyle": "vest",
+          "outfit": "#b84b32",
+          "trim": "#f2c418"
+        }
+      ],
+      "note": "Locomotive approaches the moving bend; end before the outcome."
+    }
+  ],
+  "audioSrc": "voices/perfect-railroads.wav",
+  "wordsSrc": "voices/perfect-railroads.json",
+  "captionTimingStatus": "estimated evenly within spoken sentence beats; not forced-aligned"
+}

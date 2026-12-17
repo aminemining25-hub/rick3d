@@ -80,7 +80,7 @@ export const Rick3D: React.FC<{plan: Plan; words: WordTiming[]; audioSrc?: strin
   return (
     <AbsoluteFill style={{backgroundColor: '#06080f'}}>
       <ThreeCanvas width={1080} height={1920} gl={{preserveDrawingBuffer: true}} shadows camera={{fov: 46, near: 0.1, far: 100, position: [0, 0.7, 6]}}>
-        <SetWorld set={beat.set} />
+        <SetWorld set={beat.set} time={t} />
         <SetLighting set={beat.set} />
         <CameraRig beat={beat} localT={localT} />
         <group key={`${idx}-${beat.set}`}>
